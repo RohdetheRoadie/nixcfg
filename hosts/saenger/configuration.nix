@@ -336,6 +336,10 @@
   # networking.firewall.allowedUDPPorts = [ ... ];
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
+  networking.firewall = {
+    enable = true;
+    trustedInterfaces = [ "vibr0" ];
+  };
   # Install virt-manager
   virtualisation.libvirtd = {
     enable = true;
@@ -375,7 +379,6 @@
   #   priority = 1;
   # } ];
   programs.virt-manager.enable = true;
-  networking.firewall.trustedInterfaces = [ "virbr0" ]; # Virtual network firewall exception
   services.qemuGuest.enable = true;
   services.spice-vdagentd.enable = true; # enable copy-paste between host/guest
   # # Needed for disko to work in vm
